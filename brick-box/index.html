@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>The Brick Box · West Richland</title>
+<meta name="description" content="Coffee, local makers and fresh flowers under one roof in West Richland, WA.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--brick:#b4533a;--brick2:#8f3d2a;--cream:#f6efe4;--sand:#e9dcc6;--sea:#2f6f73;--ink:#2a1f1a;--muted:#6d5d52}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.02;margin:0}
+a{color:inherit}
+.note{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--ink);color:var(--cream);font-size:13px;text-align:center;padding:8px 16px}
+.note b{color:#f2b9a6}
+nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(16px,4vw,48px);transition:background .3s}
+nav.solid{background:rgba(246,239,228,.92);backdrop-filter:blur(8px);box-shadow:0 1px 0 #0001}
+.logo{font-family:Fraunces,serif;font-weight:900;font-size:20px;letter-spacing:.02em}
+.logo span{color:var(--brick)}
+nav a.cta{background:var(--brick);color:#fff;text-decoration:none;padding:9px 16px;border-radius:999px;font-weight:700;font-size:14px}
+/* HERO: bricks build the wall */
+.hero{height:260vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;display:grid;place-items:center;overflow:hidden}
+.wall{position:relative;display:grid;gap:6px;justify-items:center;z-index:2}
+.row{display:flex;gap:6px}
+.b{font-family:Fraunces,serif;font-weight:900;color:#fff;background:linear-gradient(160deg,var(--brick),var(--brick2));
+  border-radius:6px;box-shadow:inset 0 -5px 0 #0002,inset 0 2px 0 #fff3,0 10px 24px #5a231544;
+  font-size:clamp(44px,11vw,150px);width:1.02em;height:1.1em;display:grid;place-items:center;line-height:1;padding-bottom:.14em;will-change:transform}
+.sub{font-family:Fraunces,serif;font-size:clamp(20px,3.2vw,34px);color:var(--brick2);margin-top:22px;text-align:center;padding:0 16px}
+.photo{position:absolute;inset:0;z-index:1;opacity:0;will-change:transform,opacity}
+.photo{background:#1d120c}.photo .bg{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(30px) brightness(.55)}.photo .fg{position:absolute;left:50%;top:0;height:100%;width:min(100%,100vh);transform:translateX(-50%);object-fit:cover}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 40%,#1d120ccc)}
+.reveal{position:absolute;z-index:3;bottom:13vh;left:0;right:0;text-align:center;color:#fff;opacity:0;padding:0 16px}
+.reveal h2{font-size:clamp(40px,8vw,96px)}
+.reveal p{font-size:clamp(17px,2vw,21px);margin:.6em 0 0;opacity:.92}
+.hint{position:absolute;bottom:56px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);z-index:2}
+section{padding:clamp(72px,12vw,140px) clamp(16px,5vw,64px)}
+.wrap{max-width:1100px;margin:auto}
+.kicker{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--brick);font-weight:700}
+.big{font-size:clamp(38px,6.5vw,84px);margin:.25em 0 .35em}
+.lead{font-size:clamp(18px,2vw,22px);color:var(--muted);max-width:640px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
+.card{background:#fff;border-radius:18px;padding:28px;box-shadow:0 14px 40px #6b3a2412;transform:translateY(40px) rotate(var(--r,0deg));opacity:0;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .9s}
+.card.in{transform:none;opacity:1}
+.card h3{font-size:28px;margin-bottom:8px}.card p{margin:0;color:var(--muted)}
+.card .n{font-family:Fraunces,serif;font-size:56px;color:var(--sand);font-weight:900;line-height:1}
+.honey{background:var(--ink);color:var(--cream);position:relative;overflow:hidden}
+.honey .big{color:#f3c56b}
+.drip{position:absolute;top:0;left:0;right:0;height:120px;pointer-events:none}
+.makers{background:var(--sand)}
+.tags{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.tag{font-family:Fraunces,serif;font-size:clamp(20px,2.6vw,30px);background:var(--cream);border-radius:999px;padding:10px 22px;box-shadow:0 6px 0 #c9b597;transform:translateY(30px);opacity:0;transition:.7s cubic-bezier(.2,.8,.2,1)}
+.tag.in{transform:none;opacity:1}
+.story{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.quote{font-family:Fraunces,serif;font-size:clamp(26px,3.4vw,40px);line-height:1.2;border-left:6px solid var(--brick);padding-left:24px}
+.quote small{display:block;font:500 15px "DM Sans",sans-serif;color:var(--muted);margin-top:14px}
+.visit{background:var(--sea);color:#fff}
+.visit .kicker{color:#bfe3e0}
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:36px}
+.hours{width:100%;border-collapse:collapse;font-size:18px}
+.hours td{padding:12px 0;border-bottom:1px solid #ffffff2b}.hours td:last-child{text-align:right;font-weight:700}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-block;background:#fff;color:var(--sea);text-decoration:none;font-weight:700;padding:13px 22px;border-radius:999px}
+.btn.o{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.dt{display:inline-flex;gap:10px;align-items:center;background:#ffffff1f;padding:8px 14px;border-radius:999px;font-weight:700;margin-top:18px}
+footer{padding:40px 16px 80px;text-align:center;color:var(--muted);font-size:14px}
+@media (max-width:760px){.trio,.story,.vgrid{grid-template-columns:1fr}.b{border-radius:4px}.row{gap:4px}.wall{gap:4px}}
+@media (prefers-reduced-motion:reduce){.card,.tag{transform:none!important;opacity:1!important;transition:none}}
+</style>
+</head>
+<body>
+<div class="note">Website preview made for <b>The Brick Box</b> by Dina · Parallax House. Not a live site yet.</div>
+<nav id="nav"><div class="logo">The Brick <span>Box</span></div><a class="cta" href="#visit">Visit us</a></nav>
+
+<header class="hero" id="hero">
+  <div class="stage">
+    <div class="wall" id="wall">
+      <div class="row" data-w="THE"></div>
+      <div class="row" data-w="BRICK"></div>
+      <div class="row" data-w="BOX"></div>
+      <div class="sub" id="sub">Coffee · Local makers · Fresh flowers</div>
+    </div>
+    <div class="photo" id="photo"><img class="bg" src="latte.jpg" alt=""><img class="fg" src="latte.jpg" alt="A latte in a Houdini Coffee Roasters mug at The Brick Box"></div>
+    <div class="reveal" id="reveal"><h2>Built brick by brick.</h2><p>A little Pike Place Market, right here in West Richland.</p></div>
+    <div class="hint" id="hint">Scroll</div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="kicker">What's inside</div>
+    <h2 class="big">Grab a coffee.<br>Then wander.</h2>
+    <p class="lead">Order at the coffee bar, and while it's being made, browse the work of about 20 local artists, fresh flowers and plants. That's the whole idea.</p>
+    <div class="trio">
+      <div class="card" style="--r:-2deg"><div class="n">01</div><h3>Coffee bar</h3><p>Espresso drinks made with beans from Houdini Coffee Roasters in Pasco, plus local baked goods.</p></div>
+      <div class="card" style="--r:1.5deg"><div class="n">02</div><h3>Local makers</h3><p>Handmade pieces from around 20 Tri-Cities vendors, picked to be family-friendly and welcoming.</p></div>
+      <div class="card" style="--r:-1deg"><div class="n">03</div><h3>Drive-thru</h3><p>On your way to work? Swing through the drive-thru window and keep moving.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="honey">
+  <svg class="drip" viewBox="0 0 1200 120" preserveAspectRatio="none"><path id="drip" fill="#f3c56b" d=""/></svg>
+  <div class="wrap">
+    <div class="kicker" style="color:#f3c56b">House favorite</div>
+    <h2 class="big">The honey latte.</h2>
+    <p class="lead" style="color:#e8dccb">Sweetened with local honey from BeeBlesst, one of the makers you'll find on our shelves. Coffee and community in the same cup.</p>
+  </div>
+</section>
+
+<section class="makers">
+  <div class="wrap">
+    <div class="kicker">On the shelves</div>
+    <h2 class="big">Made by your neighbors.</h2>
+    <div class="tags" id="tags">
+      <span class="tag">Candles</span><span class="tag">Vinyl records</span><span class="tag">Macramé</span><span class="tag">Tie-dye</span><span class="tag">Keychains</span><span class="tag">Shell art</span><span class="tag">Fresh flowers</span><span class="tag">Plants</span><span class="tag">Local honey</span><span class="tag">Baked goods</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap story">
+    <div>
+      <div class="kicker">Our story</div>
+      <h2 class="big">We couldn't let it die.</h2>
+      <p class="lead">The Brick Box started in 2024 as a shared booth for local creators at the public market in Kennewick. After losing that space, and then a downtown spot before it ever opened, Sara and Wendy kept going. In summer 2026 they found a home on Kennedy Road and opened the doors.</p>
+    </div>
+    <div class="quote">"We've seen how people react when they come through the doors."<small>Wendy Mitchell, co-owner</small></div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap">
+    <div class="kicker">Come say hi</div>
+    <h2 class="big">4001 Kennedy Road</h2>
+    <p class="lead" style="color:#d8eeec">Suites 15 &amp; 16, West Richland, WA</p>
+    <div class="vgrid">
+      <div>
+        <table class="hours">
+          <tr><td>Monday – Friday</td><td>6 AM – 4 PM</td></tr>
+          <tr><td>Saturday</td><td>9 AM – 4 PM</td></tr>
+          <tr><td>Sunday</td><td>10 AM – 3 PM</td></tr>
+        </table>
+        <div class="dt">Drive-thru open</div>
+      </div>
+      <div>
+        <p style="margin:0;font-size:19px">Questions, vendor spots or big coffee orders? Send us a note.</p>
+        <div class="btns">
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&query=4001+Kennedy+Road+West+Richland+WA">Get directions</a>
+          <a class="btn o" href="mailto:thebrickboxcoffee@gmail.com">Email us</a>
+          <a class="btn o" href="https://www.facebook.com/thebrickbox.shop">Facebook</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>© The Brick Box · West Richland, WA<br>Website by Parallax House</footer>
+
+<script>
+(()=>{
+const rows=[...document.querySelectorAll('.row')],bricks=[];
+rows.forEach((r,ri)=>[...r.dataset.w].forEach((ch,i)=>{const d=document.createElement('div');d.className='b';d.textContent=ch;r.appendChild(d);
+  bricks.push({el:d,delay:(ri*0.12+i*0.035),x:(Math.random()-.5)*60,rot:(Math.random()-.5)*40});}));
+const hero=document.getElementById('hero'),photo=document.getElementById('photo'),reveal=document.getElementById('reveal'),
+ sub=document.getElementById('sub'),hint=document.getElementById('hint'),wall=document.getElementById('wall'),nav=document.getElementById('nav');
+let t0=performance.now();
+const ease=t=>1-Math.pow(1-t,3), cl=v=>Math.max(0,Math.min(1,v));
+function frame(now){
+  const intro=cl((now-t0)/1400);            // bricks drop in on load
+  const h=hero.offsetHeight-innerHeight, p=cl(scrollY/h); // scroll progress
+  bricks.forEach(b=>{
+    const a=ease(cl((intro-b.delay)/(1-0.5)));
+    const out=cl((p-0.18)/0.4);             // scroll: wall lifts apart like opening a box
+    const y=(1-a)*-110+out*(b.x>0?-1:1)*0+out*-30;
+    const x=out*b.x*8, r=(1-a)*b.rot+out*b.rot;
+    b.el.style.transform=`translate(${x}px,${y}vh) rotate(${r}deg) scale(${1-out*.15})`;
+    b.el.style.opacity=1-cl((p-0.35)/0.2);
+  });
+  sub.style.opacity=intro*(1-cl((p-0.1)/0.15));
+  hint.style.opacity=intro*(1-cl(p/0.08));
+  const ph=cl((p-0.25)/0.35);
+  photo.style.opacity=ph; nav.style.color=(ph>.5&&scrollY<=hero.offsetHeight-innerHeight)?'#fff':''; photo.style.transform=`scale(${1.25-ph*.2+cl((p-.6)/.4)*.05})`;
+  reveal.style.opacity=cl((p-0.55)/0.2); reveal.style.transform=`translateY(${(1-cl((p-0.55)/0.2))*30}px)`;
+  nav.classList.toggle('solid',scrollY>hero.offsetHeight-innerHeight);
+  // honey drip
+  const dr=document.getElementById('drip'),s=document.querySelector('.honey').getBoundingClientRect();
+  const k=cl((innerHeight-s.top)/innerHeight);let d='M0 0H1200V10';
+  for(let i=11;i>=0;i--){const x=i*100+50,len=10+k*(40+((i*37)%5)*14);d+=`L${x+22} 10Q${x+14} ${len} ${x} ${len+8}Q${x-14} ${len} ${x-22} 10`;}
+  dr.setAttribute('d',d+'L0 10Z');
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
+document.querySelectorAll('.card').forEach((c,i)=>{c.style.transitionDelay=i*0.12+'s';io.observe(c)});
+document.querySelectorAll('.tag').forEach((c,i)=>{c.style.transitionDelay=i*0.06+'s';io.observe(c)});
+})();
+</script>
+</body>
+</html>
