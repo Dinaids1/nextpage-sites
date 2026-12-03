@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Urban Grounds · Downtown Kennewick</title>
+<meta name="description" content="Coffee bar and boutique in historic downtown Kennewick, WA.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#141414;--paper:#f4f1ec;--stone:#d9d3c9;--mute:#77716a;--gold:#b89b6a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 17px/1.65 Jost,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:300;line-height:1.02;margin:0}
+a{color:inherit}
+.note{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#000;color:#eee;font-size:13px;text-align:center;padding:8px 16px}
+.note b{color:var(--gold);font-weight:500}
+nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:16px clamp(16px,4vw,48px);color:#fff;mix-blend-mode:difference}
+.lg{letter-spacing:.32em;font-weight:500;font-size:13px}
+nav a{font-size:13px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none}
+/* HERO: the logo bracket draws, then opens into a shop window */
+.hero{height:280vh;position:relative;background:var(--ink)}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center;color:#fff}
+.logo{position:relative;text-align:center;z-index:3;will-change:transform,opacity}
+.logo .u{font-family:"Cormorant Garamond",serif;font-size:clamp(64px,13vw,190px);letter-spacing:.08em;line-height:1;font-weight:300}
+.logo .g{font-size:clamp(14px,2.2vw,30px);letter-spacing:.55em;margin-top:.3em;padding-left:.55em}
+.logo .ch{display:inline-block;opacity:0;transform:translateY(.25em);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.logo.on .ch{opacity:1;transform:none}
+svg.br{position:absolute;left:50%;top:50%;width:min(94vw,1250px);transform:translate(-50%,-50%);overflow:visible;z-index:2}
+svg.br path{fill:none;stroke:#fff;stroke-width:5;vector-effect:non-scaling-stroke}
+.panes{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;z-index:1}
+.pane{display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(24px,5vw,70px);padding-bottom:16vh;opacity:0;will-change:opacity,transform}
+.pane.cof{background:radial-gradient(120% 90% at 30% 70%,#3a2a1e,#140f0b)}
+.pane.bou{background:radial-gradient(120% 90% at 70% 70%,#e9e2d6,#cfc6b8);color:var(--ink)}
+.pane small{letter-spacing:.3em;text-transform:uppercase;font-size:12px;opacity:.75}
+.pane h2{font-size:clamp(40px,6.5vw,92px);margin:.15em 0}
+.pane p{max-width:420px;margin:0;opacity:.85}
+.steam{position:absolute;left:22%;bottom:52%;width:120px;height:180px;opacity:.5}
+.steam path{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}
+.hint{position:absolute;bottom:60px;font-size:12px;letter-spacing:.35em;text-transform:uppercase;opacity:.6;z-index:3}
+section{padding:clamp(80px,12vw,150px) clamp(16px,5vw,64px)}
+.wrap{max-width:1120px;margin:auto}
+.k{letter-spacing:.3em;text-transform:uppercase;font-size:12px;color:var(--mute);font-weight:500}
+.big{font-size:clamp(44px,7vw,96px);margin:.2em 0 .3em}
+.lead{font-size:clamp(18px,2vw,22px);color:#4a4540;max-width:660px}
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--stone);margin-top:50px;border:1px solid var(--stone)}
+.item{background:var(--paper);padding:34px 28px;opacity:0;transform:translateY(30px);transition:.9s cubic-bezier(.2,.8,.2,1)}
+.item.in{opacity:1;transform:none}
+.item h3{font-size:32px;margin-bottom:8px}.item p{margin:0;color:var(--mute)}
+.item .t{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:12px;display:block}
+.dark{background:var(--ink);color:#fff}
+.dark .k{color:var(--gold)}.dark .lead{color:#cfc9c0}
+.shelf{display:flex;flex-wrap:wrap;gap:0;margin-top:44px;border-top:1px solid #ffffff33}
+.shelf span{font-family:"Cormorant Garamond",serif;font-size:clamp(26px,3.6vw,46px);padding:16px 28px 16px 0;margin-right:28px;border-bottom:1px solid #ffffff33;opacity:0;transform:translateX(-20px);transition:.8s cubic-bezier(.2,.8,.2,1)}
+.shelf span.in{opacity:1;transform:none}
+.family{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.q{font-family:"Cormorant Garamond",serif;font-size:clamp(28px,3.4vw,42px);line-height:1.2;font-style:italic;border-left:1px solid var(--ink);padding-left:28px}
+.q small{display:block;font:400 14px Jost,sans-serif;font-style:normal;color:var(--mute);margin-top:16px;letter-spacing:.06em}
+.visit{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;margin-top:40px}
+.hours{width:100%;border-collapse:collapse}.hours td{padding:14px 0;border-bottom:1px solid var(--stone)}.hours td:last-child{text-align:right;font-weight:500}
+.btn{display:inline-block;padding:14px 26px;border:1px solid var(--ink);text-decoration:none;letter-spacing:.18em;text-transform:uppercase;font-size:12px;font-weight:500;margin:0 10px 10px 0;transition:.3s}
+.btn.s{background:var(--ink);color:#fff}.btn:hover{background:var(--ink);color:#fff}
+.perks{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.perks span{font-size:13px;border:1px solid var(--stone);padding:6px 14px;border-radius:999px}
+footer{padding:40px 16px 80px;text-align:center;color:var(--mute);font-size:13px;letter-spacing:.08em}
+@media (max-width:760px){.menu,.family,.visit{grid-template-columns:1fr}.panes{grid-template-columns:1fr;grid-template-rows:1fr 1fr}.pane{padding-bottom:28px;justify-content:flex-end}.steam{display:none}}
+@media (prefers-reduced-motion:reduce){.item,.shelf span{opacity:1!important;transform:none!important;transition:none}}
+</style>
+</head>
+<body>
+<div class="note">Website preview made for <b>Urban Grounds</b> by Dina · Parallax House. Not a live site yet.</div>
+<nav><span class="lg">URBAN GROUNDS</span><a href="#visit">Visit</a></nav>
+
+<header class="hero" id="hero">
+  <div class="stage">
+    <div class="panes" id="panes">
+      <div class="pane cof"><svg class="steam" viewBox="0 0 120 180"><path id="s1" d=""/><path id="s2" d=""/></svg>
+        <small>In the back</small><h2>The coffee bar</h2><p>Classic coffee, creative energy drinks and pastries. Grab a drink first.</p></div>
+      <div class="pane bou"><small>Up front</small><h2>The boutique</h2><p>Then wander: clothes, gifts, home decor and a kids' corner.</p></div>
+    </div>
+    <svg class="br" id="br" viewBox="0 0 1000 220" preserveAspectRatio="none"><path id="brp" d="M120 20 H5 V215 H995 V20 H880"/></svg>
+    <div class="logo" id="logo"><div class="u" id="u"></div><div class="g" id="g"></div></div>
+    <div class="hint" id="hint">Scroll</div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="k">On the menu</div>
+    <h2 class="big">Something new<br>every season.</h2>
+    <p class="lead">Classic espresso drinks, energy drinks with personality, and pastries to go with them. The seasonal menu changes, so there's always a reason to come back.</p>
+    <div class="menu">
+      <div class="item"><span class="t">Fall favorite</span><h3>Peach Cobbler Chai</h3><p>Sweet peach and toasted marshmallow, cold foam and brown sugar on top.</p></div>
+      <div class="item"><span class="t">Energy</span><h3>Zombie Slime</h3><p>Green apple, kiwi Red Bull and cream, finished with gummy eyeballs and fingers.</p></div>
+      <div class="item"><span class="t">Cold foam</span><h3>Banana Matcha</h3><p>Matcha topped with banana cold foam. A customer favorite.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap">
+    <div class="k">The boutique</div>
+    <h2 class="big">Shop with a latte in hand.</h2>
+    <p class="lead">A big-city boutique feel in historic downtown Kennewick. One side is home and gifts, the other is clothing.</p>
+    <div class="shelf" id="shelf"><span>Jeans</span><span>Baseball caps</span><span>Cozy PJs</span><span>Jewelry</span><span>Candles</span><span>Home decor</span><span>Hair accessories</span><span>Vintage finds</span><span>Kids' corner</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap family">
+    <div>
+      <div class="k">Family owned since 2022</div>
+      <h2 class="big">A place to come together.</h2>
+      <p class="lead">Joanne West opened Urban Grounds in June 2022 with help from her daughters. Lounge seating and free Wi-Fi make it an easy place to meet friends or get some work done.</p>
+    </div>
+    <div class="q">"Hopefully it's a place that everyone can come together and enjoy coffee and shopping, and have a unique experience."<small>Joanne West, owner</small></div>
+  </div>
+</section>
+
+<section id="visit" style="background:#ebe6de">
+  <div class="wrap">
+    <div class="k">Visit</div>
+    <h2 class="big">217 W Kennewick Ave</h2>
+    <p class="lead">Historic downtown Kennewick, WA 99336</p>
+    <div class="visit">
+      <div>
+        <table class="hours">
+          <tr><td>Tuesday – Thursday</td><td>9 AM – 4 PM</td></tr>
+          <tr><td>Friday – Saturday</td><td>9 AM – 5 PM</td></tr>
+          <tr><td>Sunday – Monday</td><td>Closed</td></tr>
+        </table>
+        <div class="perks"><span>Lounge seating</span><span>Free Wi-Fi</span><span>Apple Pay</span><span>Drive-up stand in Richland</span></div>
+      </div>
+      <div>
+        <a class="btn s" href="https://www.google.com/maps/search/?api=1&query=217+W+Kennewick+Ave+Kennewick+WA">Directions</a>
+        <a class="btn" href="tel:+15096190376">Call</a>
+        <a class="btn" href="mailto:urbangroundsllc@outlook.com">Email</a>
+        <a class="btn" href="https://www.instagram.com/urbangroundsllc/">Instagram</a>
+        <a class="btn" href="https://www.facebook.com/urbangroundsllc">Facebook</a>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>© Urban Grounds · Kennewick, WA<br>Website by Parallax House</footer>
+
+<script>
+(()=>{
+const split=(el,txt)=>[...txt].forEach((c,i)=>{const s=document.createElement('span');s.className='ch';s.textContent=c;s.style.transitionDelay=(0.5+i*0.07)+'s';el.appendChild(s)});
+split(document.getElementById('u'),'URBAN');split(document.getElementById('g'),'GROUNDS');
+const logo=document.getElementById('logo'),brp=document.getElementById('brp'),br=document.getElementById('br'),
+ panes=[...document.querySelectorAll('.pane')],hero=document.getElementById('hero'),hint=document.getElementById('hint');
+const L=brp.getTotalLength();brp.style.strokeDasharray=L;brp.style.strokeDashoffset=L;
+requestAnimationFrame(()=>logo.classList.add('on'));
+const t0=performance.now(),cl=v=>Math.max(0,Math.min(1,v)),ease=t=>1-Math.pow(1-t,3);
+const mob=()=>innerWidth<=760;
+function steam(t){[['s1',0],['s2',1.7]].forEach(([id,o])=>{let d='M60 180';for(let y=170;y>=0;y-=10){const x=60+Math.sin(y/22+t/700+o)*(8+(180-y)/9)+(o?14:-14);d+=` L${x.toFixed(1)} ${y}`}document.getElementById(id).setAttribute('d',d)})}
+function frame(now){
+  const draw=ease(cl((now-t0-300)/1600));
+  const h=hero.offsetHeight-innerHeight,p=cl(scrollY/h);
+  brp.style.strokeDashoffset=L*(1-draw);
+  const o=ease(cl((p-0.08)/0.45));                 // bracket grows into the shop window
+  br.style.width=`calc(${94+6*o}vw)`;
+  br.style.height=`${(mob()?16:36)+64*o}vh`;
+  br.style.opacity=1-cl((p-0.55)/0.15);
+  logo.style.transform=`scale(${1-o*.35}) translateY(${-o*30}vh)`;
+  logo.style.opacity=1-cl((p-0.45)/0.15);
+  hint.style.opacity=draw*(1-cl(p/0.06));
+  panes.forEach((el,i)=>{const a=cl((p-0.35-i*0.08)/0.25);el.style.opacity=a;el.style.transform=mob()?`translateY(${(1-a)*(i?40:-40)}px)`:`translateX(${(1-a)*(i?60:-60)}px)`});
+  steam(now);requestAnimationFrame(frame);
+}
+br.style.height='36vh';requestAnimationFrame(frame);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
+document.querySelectorAll('.item').forEach((c,i)=>{c.style.transitionDelay=i*.12+'s';io.observe(c)});
+document.querySelectorAll('.shelf span').forEach((c,i)=>{c.style.transitionDelay=i*.07+'s';io.observe(c)});
+})();
+</script>
+</body>
+</html>
