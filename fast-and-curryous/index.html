@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Fast &amp; Curryous · Indian Inspired Cuisine</title>
+<meta name="description" content="Indian-inspired food truck, catering, simmer sauces and cooking classes from the Tri-Cities, WA.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#d4202f;--red2:#a3141f;--gold:#f0a21c;--leaf:#8fae3a;--cream:#fff8ee;--ink:#1d1412;--mute:#6f5f58}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.6 Outfit,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:.95;margin:0;text-transform:uppercase;letter-spacing:.01em}
+a{color:inherit}
+.note{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--ink);color:#f5e9dc;font-size:13px;text-align:center;padding:8px 16px}
+.note b{color:var(--gold)}
+nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(16px,4vw,48px);transition:background .3s}
+nav.solid{background:rgba(255,248,238,.94);box-shadow:0 1px 0 #0001}
+.lg{font-family:Anton,sans-serif;font-size:22px;color:var(--red);letter-spacing:.02em}
+nav a.cta{background:var(--red);color:#fff;text-decoration:none;padding:9px 18px;border-radius:999px;font-weight:600;font-size:14px}
+/* HERO: words race in, then the truck photo pulls up */
+.hero{height:240vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center}
+.words{position:relative;z-index:3;text-align:center;will-change:transform,opacity}
+.w{display:block;font-family:Anton,sans-serif;color:var(--red);font-size:clamp(70px,17vw,250px);line-height:.88;will-change:transform}
+.tag{font-size:clamp(18px,2.4vw,28px);color:var(--leaf);margin-top:14px;font-weight:400}
+.lines{position:absolute;inset:0;z-index:2;pointer-events:none}
+.lines i{position:absolute;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,var(--gold));opacity:0}
+.truck{position:absolute;inset:0;z-index:1;opacity:0;will-change:transform,opacity;background:#2b0d0d}
+.truck img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.truck::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 45%,#1d0b0bdd)}
+.cap{position:absolute;z-index:4;left:0;right:0;bottom:12vh;text-align:center;color:#fff;opacity:0;padding:0 16px}
+.cap h2{font-size:clamp(38px,7vw,90px)}.cap p{margin:.5em 0 0;font-size:clamp(17px,2vw,21px)}
+.hint{position:absolute;bottom:56px;z-index:4;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
+section{padding:clamp(72px,11vw,140px) clamp(16px,5vw,64px)}
+.wrap{max-width:1120px;margin:auto}
+.k{font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--red);font-weight:800}
+.big{font-size:clamp(46px,8vw,110px);margin:.15em 0 .3em}
+.lead{font-size:clamp(18px,2vw,22px);color:var(--mute);max-width:660px}
+/* RACE: sauces pull up to the starting line one by one */
+.race{height:420vh;position:relative;background:#120c0b;color:#fff;padding:0}
+.rstage{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.rhead{position:absolute;top:12vh;left:0;right:0;text-align:center;padding:0 16px;z-index:3}
+.rhead .k{color:var(--gold)}.rhead h2{font-size:clamp(40px,7vw,96px);margin-top:.15em}
+.track{position:absolute;left:0;right:0;bottom:16vh;height:2px;background:repeating-linear-gradient(90deg,#fff5 0 30px,transparent 30px 60px)}
+.jar{position:absolute;bottom:16vh;width:min(26vw,260px);will-change:transform,opacity}
+.jar img{width:100%;display:block;border-radius:10px;box-shadow:0 30px 50px #000a}
+.jar .q{position:absolute;left:0;right:0;top:-3.2em;text-align:center;font-size:clamp(13px,1.3vw,16px);color:#f5e2c8;font-style:italic;opacity:0;transition:opacity .4s}
+.jar.parked .q{opacity:1}
+.ship{position:absolute;left:0;right:0;bottom:6vh;text-align:center;font-size:14px;color:#d8c8b8;padding:0 16px;z-index:3}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:46px}
+.card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 16px 40px #6a2a1414;opacity:0;transform:translateY(40px);transition:.9s cubic-bezier(.2,.8,.2,1)}
+.card.in{opacity:1;transform:none}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.card div{padding:22px 24px}.card h3{font-size:30px;color:var(--red);margin-bottom:6px}.card p{margin:0;color:var(--mute)}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.badges span{background:var(--leaf);color:#fff;font-weight:600;font-size:14px;padding:7px 15px;border-radius:999px}
+.classes{background:var(--red);color:#fff}
+.classes .k{color:#ffd796}.classes .lead{color:#ffe3e3}
+.cl{margin-top:40px;border-top:2px solid #ffffff44}
+.row{display:grid;grid-template-columns:150px 1fr auto;gap:20px;align-items:center;padding:22px 0;border-bottom:2px solid #ffffff44;opacity:0;transform:translateX(-30px);transition:.8s cubic-bezier(.2,.8,.2,1)}
+.row.in{opacity:1;transform:none}
+.row .d{font-family:Anton,sans-serif;font-size:30px;color:#ffd796}
+.row h3{font-size:clamp(26px,3vw,38px)}.row p{margin:2px 0 0;color:#ffe3e3}
+.story{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.story img{width:100%;border-radius:20px;box-shadow:0 24px 50px #4a1a1033}
+.cta-band{background:var(--ink);color:#fff}
+.cta-band .k{color:var(--gold)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-block;background:var(--gold);color:var(--ink);text-decoration:none;font-weight:800;padding:14px 24px;border-radius:999px}
+.btn.o{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+footer{padding:40px 16px 80px;text-align:center;color:var(--mute);font-size:14px}
+@media (max-width:760px){.trio,.story{grid-template-columns:1fr}.row{grid-template-columns:1fr;gap:4px}.jar{width:21vw}.jar .q{display:none}}
+@media (prefers-reduced-motion:reduce){.card,.row{opacity:1!important;transform:none!important;transition:none}}
+</style>
+</head>
+<body>
+<div class="note">Website preview made for <b>Fast &amp; Curryous</b> by Dina · Parallax House. Not a live site yet.</div>
+<nav id="nav"><span class="lg">FAST &amp; CURRYOUS</span><a class="cta" href="#contact">Book catering</a></nav>
+
+<header class="hero" id="hero">
+  <div class="stage">
+    <div class="lines" id="lines"></div>
+    <div class="words" id="words"><span class="w" id="w1">Fast &amp;</span><span class="w" id="w2">Curryous</span><div class="tag" id="tag">Indian Inspired Cuisine · Tri-Cities, WA</div></div>
+    <div class="truck" id="truck"><img src="owners.webp" alt="David and Kavita in front of the Fast and Curryous food trailer"></div>
+    <div class="cap" id="cap"><h2>Fresh. Local. Never greasy.</h2><p>David and Kavita's Indian-inspired kitchen on wheels, since 2017.</p></div>
+    <div class="hint" id="hint">Scroll</div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="k">What we do</div>
+    <h2 class="big">Three ways<br>to get curryous.</h2>
+    <p class="lead">Traditional Indian dishes and our own fusion favorites, like Tikka "Tacos", made with fresh, often locally sourced ingredients, house spice blends and fresh paneer.</p>
+    <div class="trio">
+      <div class="card"><img src="plate.webp" alt="Tikka masala with broccoli and naan"><div><h3>The truck</h3><p>Curries, Tikka "Tacos" and plenty of vegetarian, vegan and gluten-free options. Follow us to see where we'll be.</p></div></div>
+      <div class="card"><img src="market.webp" alt="Fast and Curryous market booth with sauces"><div><h3>Catering</h3><p>Parties, meetings and private events: pre-made meals for pickup or delivery, or the full food truck.</p></div></div>
+      <div class="card"><img src="jars.webp" alt="Fast and Curryous simmer sauce jars"><div><h3>Sauces</h3><p>Our simmer sauces, spice blends and Hobbs hot sauce. Add your protein and veggies for curry at home.</p></div></div>
+    </div>
+    <div class="badges"><span>Gluten free</span><span>Plant based options</span><span>Locally made</span><span>Small batch</span><span>Rarely deep fried</span></div>
+  </div>
+</section>
+
+<section class="race" id="race">
+  <div class="rstage">
+    <div class="rhead"><div class="k">On your marks</div><h2>Four sauces. One finish line: dinner.</h2></div>
+    <div class="track"></div>
+    <div class="jar" data-i="0"><div class="q">"Win by a mile with our original curry."</div><img src="tikka.webp" alt="Tikka Masala simmer sauce"></div>
+    <div class="jar" data-i="1"><div class="q">"Turbo charged with flavor."</div><img src="coconut.webp" alt="Creamy Coconut simmer sauce"></div>
+    <div class="jar" data-i="2"><div class="q">"The fast saga continues."</div><img src="saag.webp" alt="Saag simmer sauce"></div>
+    <div class="jar" data-i="3"><div class="q">"You have to try this, if you catch our drift."</div><img src="korma.webp" alt="Korma simmer sauce"></div>
+    <div class="ship">16 oz jars · Tikka Masala and Saag are medium, Creamy Coconut and Korma are mild · We ship</div>
+  </div>
+</section>
+
+<section class="classes">
+  <div class="wrap">
+    <div class="k">Cook with us</div>
+    <h2 class="big">Cooking classes</h2>
+    <p class="lead">Hands-on classes at local wineries and taphouses. Learn the dish, then eat it.</p>
+    <div class="cl">
+      <div class="row"><div class="d">Jan 28</div><div><h3>Chicken Biryani</h3><p>Mercer Estates Winery · 5 PM</p></div></div>
+      <div class="row"><div class="d">Feb 21</div><div><h3>Shepherd's Pie</h3><p>Lazy River Taphouse · 4 PM</p></div></div>
+      <div class="row"><div class="d">Mar 12</div><div><h3>Saag (paneer &amp; lamb)</h3><p>Davenlore Winery · 4 PM</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap story">
+    <img src="owners.webp" alt="David and Kavita, owners of Fast and Curryous">
+    <div>
+      <div class="k">Our story</div>
+      <h2 class="big">Head first.</h2>
+      <p class="lead">David and Kavita jumped into the food business in 2017 with no restaurant experience, just Kavita's finance background, David's science background and a shared love of cooking. Today it's a food truck, a catering kitchen, a sauce line and a cooking school, all from the Tri-Cities.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band" id="contact">
+  <div class="wrap">
+    <div class="k">Hungry?</div>
+    <h2 class="big">Let's feed your people.</h2>
+    <p class="lead" style="color:#d8c8b8">Catering requests, sauce orders and truck bookings. Call or send us a note.</p>
+    <div class="btns">
+      <a class="btn" href="tel:+15095543025">Call (509) 554-3025</a>
+      <a class="btn o" href="mailto:fastandcurryous@gmail.com">Email us</a>
+      <a class="btn o" href="https://www.facebook.com/fastandcurryous">Find the truck</a>
+    </div>
+  </div>
+</section>
+<footer>© Fast &amp; Curryous · West Richland, WA<br>Website by Parallax House</footer>
+
+<script>
+(()=>{
+const cl=v=>Math.max(0,Math.min(1,v)),ease=t=>1-Math.pow(1-t,3);
+const lines=document.getElementById('lines'),L=[];
+for(let i=0;i<14;i++){const e=document.createElement('i');e.style.top=(10+Math.random()*80)+'%';e.style.width=(80+Math.random()*260)+'px';lines.appendChild(e);L.push({e,d:Math.random()*.5,s:.6+Math.random()})}
+const w1=document.getElementById('w1'),w2=document.getElementById('w2'),tag=document.getElementById('tag'),words=document.getElementById('words'),
+ truck=document.getElementById('truck'),cap=document.getElementById('cap'),hint=document.getElementById('hint'),hero=document.getElementById('hero'),nav=document.getElementById('nav'),
+ race=document.getElementById('race'),jars=[...document.querySelectorAll('.jar')];
+const t0=performance.now();
+function frame(now){
+  const it=cl((now-t0)/1200),a=ease(it),b=ease(cl((now-t0-250)/1200));
+  const h=hero.offsetHeight-innerHeight,p=cl(scrollY/h);
+  // words zoom in from opposite sides like cars, then speed off on scroll
+  const off=ease(cl((p-0.1)/0.35));
+  w1.style.transform=`translateX(${(1-a)*-120+off*-140}vw) skewX(${(1-a)*-18}deg)`;
+  w2.style.transform=`translateX(${(1-b)*120+off*140}vw) skewX(${(1-b)*18}deg)`;
+  tag.style.opacity=b*(1-cl((p-0.05)/0.15));
+  L.forEach(o=>{const k=cl((now-t0)/1000-o.d);const run=(k<1?k:0)+off;o.e.style.opacity=(k<1?(1-k)*.9:0)+off*(1-off)*3*.6;o.e.style.left=(run*o.s*140-40)+'%'});
+  const tr=cl((p-0.3)/0.35);truck.style.opacity=tr;truck.style.transform=`scale(${1.3-tr*.3}) translateY(${(1-tr)*8}vh)`;
+  cap.style.opacity=cl((p-0.6)/0.2);cap.style.transform=`translateY(${(1-cl((p-0.6)/0.2))*30}px)`;
+  hint.style.opacity=a*(1-cl(p/0.06));
+  nav.classList.toggle('solid',scrollY>hero.offsetHeight-innerHeight);
+  // sauce race: each jar drives in from the right and parks on the start line
+  const r=race.getBoundingClientRect(),rp=cl(-r.top/(race.offsetHeight-innerHeight));
+  const W=innerWidth,jw=jars[0].offsetWidth,gap=(W-jw*4)/5;
+  jars.forEach((j,i)=>{const k=ease(cl((rp-i*0.18)/0.22));const parkX=gap+(jw+gap)*i;const x=W+60+(parkX-W-60)*k;
+    j.style.transform=`translateX(${x}px) rotate(${(1-k)*-6}deg)`;j.style.left='0';j.style.opacity=k>0?1:0;j.classList.toggle('parked',k>.98)});
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
+document.querySelectorAll('.card,.row').forEach((c,i)=>{c.style.transitionDelay=(i%3)*.12+'s';io.observe(c)});
+})();
+</script>
+</body>
+</html>
